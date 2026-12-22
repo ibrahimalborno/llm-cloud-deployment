@@ -22,8 +22,10 @@ p,ol,ul {margin:0 0 1em}
 .rail {display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin:36px 0 10px}
 button {background:transparent;text-align:left;font:bold 16px Arial;padding:16px;border:1px solid;border-radius:16px;cursor:pointer}
 small {display:block;margin-bottom:8px}
-button:hover,button[aria-pressed=true],.pill:hover {background:#CCFF00;color:#141414}
+button:hover,button:focus-visible {outline:2px solid #141414;outline-offset:1px}
+button[aria-pressed=true],.pill:hover {background:#CCFF00;color:#141414}
 #detail {background:#141414;color:#FAF8F5;padding:32px;border-radius:20px;min-height:255px}
+button[aria-pressed=true] small {color:#141414}
 #detail small {color:#CCFF00}
 strong {font-size:24px}
 li {padding:0 0 16px 8px}
