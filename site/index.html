@@ -17,7 +17,7 @@
 <p>I packaged a Flask app with Docker and deployed it to Google Cloud Run with Terraform.</p>
 <a class="pill" href="https://llm-service-658946204211.us-central1.run.app">Visit the live app ↗</a>
 </div>
-<section><h2>What I did</h2><div><p>I set up IAM access, pushed the image to Artifact Registry and deployed the service in us-central1. I also worked on monitoring, alerts and cost review.</p><p>The Flask code here returns a status message. It contains no model inference code.</p></div></section>
+<section><h2>What I did</h2><div><p>I set up IAM access, pushed the image to Artifact Registry and deployed the service in us-central1. I also worked on monitoring, alerts and cost review.</p><p>I added a service dashboard and a Flask health check to the repository. The app contains no model inference code.</p></div></section>
 <section id="pipeline"><h2>The deployment, step by step.</h2>
 <div class="rail"><button aria-controls="detail" aria-pressed="true"><small>01</small>Package</button>
 <button aria-controls="detail" aria-pressed="false"><small>02</small>Push</button>
@@ -30,7 +30,7 @@
 <li><strong>Push</strong><small>Artifact Registry</small><p>I pushed the image to <code>us-central1-docker.pkg.dev/llm-iac-project/llm-repo/llm-service</code>.</p></li>
 <li><strong>Deploy</strong><small>Terraform and Cloud Run</small><p>I deployed <code>llm-service</code> in <code>us-central1</code>. Terraform directs 100% of traffic to the latest revision and returns the service URL as <code>cloud_run_url</code>.</p></li>
 <li><strong>Environment and scaling</strong><small>Terraform</small><p>I configured <code>project_id</code>, <code>region</code> and <code>image_url</code> as Terraform inputs. The configuration sets no container environment variables or explicit scaling limits. [To add if used outside Terraform: environment variable names and scaling settings.]</p></li>
-<li><strong>Test</strong><small>Flask</small><p>I can check the service by opening the service URL. The <code>/</code> route returns <code>LLM Flask App is Running!</code> on the checked-in app.</p></li>
+<li><strong>Test</strong><small>Flask</small><p>I can check the service by opening the service URL. In the repository version, I can select Run health check to request <code>/health</code> and measure the round trip.</p></li>
 <li><strong>Track costs</strong><small>Billing Overview</small><p>I tracked spending in Billing Overview with budget alerts enabled.</p></li></ol></section>
 <section><h2>Costs</h2><table><thead><tr><th>Item</th><th>Spend</th></tr></thead><tbody><tr><td>Total spend, July 1–24, 2025</td><td>$70.78</td></tr><tr><td>[To add: cost driver]</td><td>[To add: amount per driver]</td></tr></tbody></table></section>
 <section><h2>What I learned</h2><ul><li>I learned how much deployment depends on identities and permissions.</li><li>I learned to use Terraform outputs to make deployments repeatable.</li><li>I learned to set up monitoring and billing from the start.</li></ul></section>

@@ -1,0 +1,36 @@
+* {box-sizing:border-box}
+body {width:min(90%,1080px);margin:auto;background:#faf8f5;color:#141414;font:16px/1.45 Arial,sans-serif}
+header,footer {padding:24px 0;font-size:14px}
+header {display:flex;justify-content:space-between;border-bottom:1px solid}
+a {color:inherit;text-underline-offset:4px}
+header a {font-weight:bold;text-decoration:none}
+a:hover {text-decoration:underline;text-decoration-thickness:2px}
+.label,dt {color:#5c7300;font:700 14px/1.5 monospace;text-transform:uppercase;letter-spacing:.06em}
+.label {margin:clamp(32px,5vw,64px) 0 10px}
+h1,h2,h3 {line-height:1.04;letter-spacing:-.06em;margin:0}
+h1 {font-size:clamp(39px,11vw,100px);margin-bottom:32px}
+span {background:linear-gradient(transparent 58%,#cf0 58% 94%,transparent 94%)}
+section {background:#141414;color:#faf8f5;border-radius:24px;display:flex;align-items:center;justify-content:space-between;padding:24px 4%;--signal:#ccc}
+section[data-state=ok] {--signal:#cf0}
+section[data-state=failed] {--signal:#ff9078}
+.signal {color:var(--signal)}
+svg {width:34%;max-width:320px}
+h2 {font-size:clamp(28px,4vw,54px)}
+h2:before {content:"";display:inline-block;width:.34em;height:.34em;border-radius:100%;background:var(--signal);margin:0 .4em .12em 0}
+#result {font:15px/1.6 monospace;color:#ddd;margin:14px 0 26px}
+button {font:bold 16px Arial;border:0;border-radius:99px;background:#cf0;color:#141414;padding:16px 24px;cursor:pointer}
+button:hover {background:#faf8f5}
+button:focus-visible {outline:2px solid white;outline-offset:4px}
+button:disabled {opacity:.65;cursor:wait}
+h3 {font-size:32px;margin:40px 0 22px}
+dl {display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+dl div {border-top:1px solid;padding-top:14px}
+dd {margin:6px 0;font-size:clamp(17px,2vw,24px);letter-spacing:-.035em}
+.note,footer {color:#535353;font-size:14px}
+footer {border-top:1px solid #bbb;margin-top:38px}
+@media(max-width:760px){
+  dl {grid-template-columns:repeat(2,1fr)}
+  section {padding:28px 6%}
+  svg {display:none}
+  #result {min-height:3.2em}
+}

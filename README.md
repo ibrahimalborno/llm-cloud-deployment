@@ -6,7 +6,7 @@ I’m Ibrahim Alborno. I completed this cloud computing coursework at the Univer
 
 ## What I did
 
-I set up IAM access, pushed the image to Artifact Registry and deployed the service in us-central1. I also worked on monitoring, alerts and cost review. The Flask code here returns a status message. It contains no model inference code.
+I set up IAM access, pushed the image to Artifact Registry and deployed the service in us-central1. I also worked on monitoring, alerts and cost review. I added a service dashboard and a Flask health check to the repository. The app contains no model inference code.
 
 [Visit the live app](https://llm-service-658946204211.us-central1.run.app)
 
@@ -38,3 +38,7 @@ I studied AWS networking, compute, storage, databases and load balancing separat
 I would use Secret Manager for API keys, add a VPC connector for private resources and automate builds and deployments from commits.
 
 [My other projects](https://github.com/ibrahimalborno)
+
+## Dashboard
+
+I serve the dashboard from `app/templates/index.html` with CSS and JavaScript in `app/static/`. I check Flask once on page load and again when I select **Run health check**. I use the GitHub README as the project overview unless I set `PROJECT_URL` to my published site URL. The Cloud Run service needs a new container revision to show these changes.

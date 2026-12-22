@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Service health · LLM Cloud Deployment with Terraform</title>
+  <link rel="stylesheet" href="static/dashboard.css">
+  <script src="static/dashboard.js" defer></script>
+</head>
+<body>
+<header>
+  <a href="{{ project_url }}">← Project overview</a>
+  <a href="https://github.com/ibrahimalborno/llm-cloud-deployment">GitHub ↗</a>
+</header>
+<main>
+  <p class="label">LLM Cloud Deployment with Terraform</p>
+  <h1>Service <span>health</span></h1>
+  <section aria-label="Flask health check">
+    <div class="readout">
+      <div role="status">
+        <h2>Ready to check</h2>
+        <p id="result">Check whether the Flask app responds.</p>
+      </div>
+      <button type="button">Run health check</button>
+      <noscript><a href="health">Open health endpoint</a></noscript>
+    </div>
+    <svg viewBox="0 0 320 260" aria-hidden="true">
+      <defs>
+        <pattern id="dots" width="16" height="16" patternUnits="userSpaceOnUse">
+          <circle cx="8" cy="8" r="1" fill="#555"/>
+        </pattern>
+        <g id="layer" stroke-linejoin="round" stroke-width="2" stroke="currentColor">
+          <path d="M48 82v23l112 55 112-55V82" fill="#212121"/>
+          <path d="M160 137v23M65 102l7 3m6 3 7 3"/>
+          <path d="M48 82l112-55 112 55-112 55z" fill="#141414"/>
+        </g>
+      </defs>
+      <rect width="320" height="260" fill="url(#dots)"/>
+      <use href="#layer" y="76"/>
+      <use href="#layer" y="38"/>
+      <use href="#layer" class="signal"/>
+      <path class="signal" fill="none" stroke="currentColor" stroke-width="5" stroke-linejoin="round" d="M108 82h28l10-14 18 30 12-16h36"/>
+    </svg>
+  </section>
+  <h3>Deployment details</h3>
+  <dl>
+    <div><dt>Platform</dt><dd>Google Cloud Run</dd></div>
+    <div><dt>Region</dt><dd>us-central1</dd></div>
+    <div><dt>Runtime</dt><dd>Python / Flask</dd></div>
+    <div><dt>Infrastructure</dt><dd>Terraform</dd></div>
+  </dl>
+  <p class="note">I measure the round trip from your browser to <a href="health">GET /health</a>. This checks Flask availability only.</p>
+</main>
+<footer>Ibrahim Alborno · Cloud computing coursework</footer>
+</body>
+</html>
