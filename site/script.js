@@ -19,5 +19,7 @@ if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: re
       }
     }
   });
-  document.querySelectorAll('section').forEach(section => observer.observe(section));
+  document.querySelectorAll('section').forEach(section => {
+    if (section.getBoundingClientRect().top >= window.innerHeight) observer.observe(section);
+  });
 }
