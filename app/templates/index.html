@@ -8,49 +8,87 @@
   <script src="static/dashboard.js" defer></script>
 </head>
 <body>
-<header>
-  <a href="{{ project_url }}">← Project overview</a>
-  <a href="https://github.com/ibrahimalborno/llm-cloud-deployment">GitHub ↗</a>
-</header>
+<nav aria-label="Project links">
+  <a href="{{ project_url }}">Project overview</a>
+  <a href="https://github.com/ibrahimalborno/llm-cloud-deployment">GitHub repository</a>
+</nav>
 <main>
-  <p class="label">LLM Cloud Deployment with Terraform</p>
-  <h1>Service <span>health</span></h1>
-  <section aria-label="Flask health check">
+  <section class="stage" aria-label="Flask health check">
     <div class="readout">
+      <h1>Service health</h1>
       <div role="status">
-        <h2>Ready to check</h2>
+        <p id="time">Ready</p>
         <p id="result">Check whether the Flask app responds.</p>
       </div>
       <button type="button">Run health check</button>
       <noscript><a href="health">Open health endpoint</a></noscript>
     </div>
-    <svg viewBox="0 0 320 260" aria-hidden="true">
-      <defs>
-        <pattern id="dots" width="16" height="16" patternUnits="userSpaceOnUse">
-          <circle cx="8" cy="8" r="1" fill="#555"/>
-        </pattern>
-        <g id="layer" stroke-linejoin="round" stroke-width="2" stroke="currentColor">
-          <path d="M48 82v23l112 55 112-55V82" fill="#212121"/>
-          <path d="M160 137v23M65 102l7 3m6 3 7 3"/>
-          <path d="M48 82l112-55 112 55-112 55z" fill="#141414"/>
-        </g>
-      </defs>
-      <rect width="320" height="260" fill="url(#dots)"/>
-      <use href="#layer" y="76"/>
-      <use href="#layer" y="38"/>
-      <use href="#layer" class="signal"/>
-      <path class="signal" fill="none" stroke="currentColor" stroke-width="5" stroke-linejoin="round" d="M108 82h28l10-14 18 30 12-16h36"/>
+    <svg viewBox="-151 -82 550 419" aria-hidden="true">
+      <polygon class="top" points="0.0,0.0 394.5,227.8 247.3,312.8 -147.2,85.0"/>
+      <polygon class="left" points="-147.2,105.4 247.3,333.2 247.3,312.8 -147.2,85.0"/>
+      <polygon class="right" points="394.5,248.2 247.3,333.2 247.3,312.8 394.5,227.8"/>
+      <polygon class="top dark" points="0.0,0.0 170.8,98.6 53.0,166.6 -117.8,68.0"/>
+      <polygon class="left dark" points="-117.8,85.0 53.0,183.6 53.0,166.6 -117.8,68.0"/>
+      <polygon class="right dark" points="170.8,115.6 53.0,183.6 53.0,166.6 170.8,98.6"/>
+      <path d="M125.1 157.2L132.5 161.5"/>
+      <path d="M140.4 166.1L147.8 170.3"/>
+      <path d="M155.8 174.9L163.1 179.2"/>
+      <path d="M171.1 183.8L178.4 188.0"/>
+      <path d="M186.4 192.6L193.7 196.9"/>
+      <polygon class="top" points="0.0,-78.2 144.3,5.1 55.9,56.1 -88.3,-27.2"/>
+      <polygon class="left" points="-88.3,68.0 55.9,151.3 55.9,56.1 -88.3,-27.2"/>
+      <polygon class="right" points="144.3,100.3 55.9,151.3 55.9,56.1 144.3,5.1"/>
+      <path d="M-78.0 63.7L-78.0 -11.1"/>
+      <path d="M-67.7 69.7L-67.7 -5.1"/>
+      <path d="M-57.4 75.6L-57.4 0.8"/>
+      <path d="M-47.1 81.6L-47.1 6.8"/>
+      <path d="M-36.8 87.6L-36.8 12.8"/>
+      <path d="M-26.5 93.5L-26.5 18.7"/>
+      <path d="M-16.2 99.4L-16.2 24.6"/>
+      <path d="M-5.9 105.4L-5.9 30.6"/>
+      <path d="M4.4 111.4L4.4 36.6"/>
+      <path d="M14.7 117.3L14.7 42.5"/>
+      <path d="M25.0 123.2L25.0 48.4"/>
+      <path d="M35.3 129.2L35.3 54.4"/>
+      <path d="M45.6 135.2L45.6 60.4"/>
+      <path d="M100.1 125.8L100.1 30.6"/>
+      <path d="M122.2 99.5L122.2 31.5"/>
+      <path d="M78.0 125.0L78.0 57.0"/>
+      <path d="M108.9 83.3L108.9 66.3"/>
+      <path d="M91.3 93.5L91.3 76.5"/>
+      <polygon class="plate" points="-67.7,49.3 35.3,108.8 35.3,74.8 -67.7,15.3"/>
+      <text transform="matrix(.866 .5 0 1 -16.2 69.5)">llm-service</text>
+      <path class="lamp" d="M-103.1 85.0L-61.8 108.8"/>
+      <path class="lamp" d="M-50.1 115.6L-38.3 122.4"/>
+      <polygon class="top" points="259.1,159.8 362.2,219.3 250.3,283.9 147.2,224.4"/>
+      <polygon class="left" points="147.2,234.6 250.3,294.1 250.3,283.9 147.2,224.4"/>
+      <polygon class="right" points="362.2,229.5 250.3,294.1 250.3,283.9 362.2,219.3"/>
+      <path d="M276.8 170.0L164.9 234.6"/>
+      <ellipse class="dot" cx="169.3" cy="221.8" rx="4" ry="2.3"/>
+      <ellipse class="dot" cx="182.6" cy="214.2" rx="4" ry="2.3"/>
+      <ellipse class="dot" cx="195.8" cy="206.6" rx="4" ry="2.3"/>
+      <path d="M197.3 236.3L217.9 224.4"/>
+      <path d="M214.9 246.5L229.7 238.0"/>
+      <path d="M247.3 265.2L326.8 219.3"/>
+      <g class="packet">
+      <polygon class="top hot" points="262.1,185.3 285.6,198.9 262.1,212.5 238.5,198.9"/>
+      <polygon class="left hot" points="238.5,226.1 262.1,239.7 262.1,212.5 238.5,198.9"/>
+      <polygon class="right hot" points="285.6,226.1 262.1,239.7 262.1,212.5 285.6,198.9"/>
+      </g>
     </svg>
   </section>
-  <h3>Deployment details</h3>
+  <section class="log" aria-labelledby="log-title">
+    <h2 id="log-title">Checks this visit</h2>
+    <p>Each bar is one round trip from your browser to <a href="health">GET /health</a> and back. A taller bar took longer. This checks Flask availability only.</p>
+    <ol id="checks"></ol>
+  </section>
   <dl>
-    <div><dt>Platform</dt><dd>Google Cloud Run</dd></div>
+    <div><dt>Runs on</dt><dd>Google Cloud Run</dd></div>
     <div><dt>Region</dt><dd>us-central1</dd></div>
-    <div><dt>Runtime</dt><dd>Python / Flask</dd></div>
-    <div><dt>Infrastructure</dt><dd>Terraform</dd></div>
+    <div><dt>App</dt><dd>Python and Flask</dd></div>
+    <div><dt>Service defined in</dt><dd>Terraform</dd></div>
   </dl>
-  <p class="note">I measure the round trip from your browser to <a href="health">GET /health</a>. This checks Flask availability only.</p>
 </main>
-<footer>Ibrahim Alborno · Cloud computing coursework</footer>
+<footer>Ibrahim Alborno. Cloud computing coursework.</footer>
 </body>
 </html>
