@@ -72,7 +72,7 @@
 <article id="step-build">
 <div><h3>Cloud Build did not finish a build</h3>
 <p>Cloud Build was meant to make the Docker image from the Dockerfile in app/. It shows 14 runs. 13 failed and one was cancelled. At least one failed because it was not allowed to save its image.</p>
-<p>The live image did not come from any of those runs. How it was made is not recorded.</p></div>
+<p>The live image did not come from any of those runs. It was built with Docker in Google Cloud Shell and pushed to Artifact Registry.</p></div>
 <figure><figcaption>app/Dockerfile</figcaption><pre tabindex="0"><code>FROM python:3.9-slim
 
 WORKDIR /app
@@ -171,7 +171,7 @@ CMD ["python", "app.py"]</code></pre></figure>
 <section id="demo">
 <h2>Live demo</h2>
 <div class="text">
-<p>The service runs an earlier version of the app. It shows one line of text: “LLM Flask App is Running!” The dashboard and health check in the repo were added later and are not deployed.</p>
+<p>The live app is a service dashboard. It sends a health check to the Flask app and shows how long the round trip took. You can run the check again with the button.</p>
 <p><a class="button" href="https://llm-service-658946204211.us-central1.run.app">Open the live demo</a></p>
 </div>
 </section>

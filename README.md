@@ -1,6 +1,6 @@
 # LLM Cloud Deployment with Terraform
 
-I packaged a Flask app with Docker and deployed it to Google Cloud Run. The service is defined in Terraform. The version that is live now was deployed with the `gcloud` command.
+I packaged a Flask app with Docker and deployed it to Google Cloud Run. The service is defined in Terraform. The version that is live now was built in Google Cloud Shell and deployed with the `gcloud` command.
 
 I’m Ibrahim Alborno. I completed this cloud computing coursework at the University of Missouri–Kansas City in July 2025.
 
@@ -41,4 +41,4 @@ I would use Secret Manager for API keys, add a VPC connector for private resourc
 
 ## Dashboard
 
-I serve the dashboard from `app/templates/index.html` with CSS and JavaScript in `app/static/`. I check Flask once on page load and again when I select **Run health check**. I use the GitHub README as the project overview unless I set `PROJECT_URL` to my published site URL. The Cloud Run service needs a new container revision to show these changes.
+I serve the dashboard from `app/templates/index.html` with CSS and JavaScript in `app/static/`. I check Flask once on page load and again when I select **Run health check**. I use the GitHub README as the project overview unless I set `PROJECT_URL` to my published site URL. This dashboard is what the live app shows. A later change to `app/` needs a new image and a new Cloud Run revision before it appears there.
