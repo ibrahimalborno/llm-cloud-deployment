@@ -19,7 +19,7 @@ I set up IAM access, stored the image in Artifact Registry and deployed the serv
 
 ## Access and monitoring
 
-I used service accounts for Cloud Build and Compute and enabled public access for the demo. Both accounts have broad roles, including Cloud Run Admin and Storage Admin, so this is not least privilege. I used Cloud Monitoring dashboards, Cloud Logging and a CPU alert policy. The CPU alert watches virtual machines, not this app, and it notifies no one. No budget alerts are set now. The Terraform files here cover the service configuration. They omit IAM, build and monitoring resources.
+I used service accounts for Cloud Build and Compute and enabled public access for the demo. Both accounts have broad roles, including Cloud Run Admin and Storage Admin, so this is not least privilege. I used Cloud Monitoring dashboards, Cloud Logging and a CPU alert policy. The CPU alert watches virtual machines, not this app, and it notifies no one. A $5 monthly budget sends email alerts. I added it after the class. The Terraform files here cover the service configuration. They omit IAM, build and monitoring resources.
 
 ## Tools
 

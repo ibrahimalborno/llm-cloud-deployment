@@ -1,6 +1,6 @@
 # Costs
 
-I tracked spending in Billing Overview. No budget alerts are set now. Whether any were set during the class is not recorded.
+I tracked spending in Billing Overview. A $5 monthly budget for the billing account sends email alerts at 50%, 90% and 100%. It does not cap spending. I added it after the class. Whether any budget alerts were set during the class is not recorded.
 
 | Item | Spend |
 | --- | --- |
