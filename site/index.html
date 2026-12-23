@@ -4,37 +4,179 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LLM Cloud Deployment with Terraform</title>
-<meta name="description" content="I packaged a Flask app with Docker and deployed it to Google Cloud Run with Terraform.">
+<meta name="description" content="Completed coursework project, July 2025. Deployed to Google Cloud Run with Terraform.">
 <link rel="stylesheet" href="styles.css">
 <script defer src="script.js"></script>
 </head>
 <body>
-<header><b>IBRAHIM ALBORNO</b><a href="#pipeline">Explore deployment ↓</a></header>
-<main>
-<div class="hero">
-<div class="meta"><b>PROJECT / CLOUD</b><span>Deployed — built for coursework.</span></div>
-<h1>LLM Cloud Deployment with <mark>Terraform</mark></h1>
-<p>I packaged a Flask app with Docker and deployed it to Google Cloud Run with Terraform.</p>
-<a class="pill" href="https://llm-service-658946204211.us-central1.run.app">Visit the live app ↗</a>
+<a class="skip" href="#what">Skip to content</a>
+<nav aria-label="Sections">
+<a href="#what">What it is</a>
+<a href="#pipeline">Pipeline</a>
+<a href="#terraform">Terraform and IAM</a>
+<a href="#cost">Monitoring and cost</a>
+<a href="#lessons">Lessons</a>
+<a href="#plans">Plans</a>
+<a href="#demo">Live demo</a>
+</nav>
+
+<header>
+<div>
+<p>Ibrahim Alborno</p>
+<h1>LLM Cloud Deployment with Terraform</h1>
+<p class="status">Completed coursework project, July 2025. Deployed to Google Cloud Run with Terraform.</p>
+<p class="links"><a class="button" href="https://llm-service-658946204211.us-central1.run.app">Open the live demo</a>
+<a href="https://github.com/ibrahimalborno/llm-cloud-deployment">GitHub repository</a></p>
 </div>
-<section><h2>What I did</h2><div><p>I set up IAM access, pushed the image to Artifact Registry and deployed the service in us-central1. I also worked on monitoring, alerts and cost review.</p><p>I added a service dashboard and a Flask health check to the repository. The app contains no model inference code.</p></div></section>
-<section id="pipeline"><h2>The deployment, step by step.</h2>
-<div class="rail"><button aria-controls="detail" aria-pressed="true"><small>01</small>Package</button>
-<button aria-controls="detail" aria-pressed="false"><small>02</small>Push</button>
-<button aria-controls="detail" aria-pressed="false"><small>03</small>Deploy</button>
-<button aria-controls="detail" aria-pressed="false"><small>04</small>Environment and scaling</button>
-<button aria-controls="detail" aria-pressed="false"><small>05</small>Test</button>
-<button aria-controls="detail" aria-pressed="false"><small>06</small>Track costs</button></div>
-<div id="detail" aria-live="polite"></div></section>
-<section><h2>Deployment steps</h2><ol><li><strong>Package</strong><small>Docker and Cloud Build</small><p>I used Cloud Build to build the Docker image. The Dockerfile installs Flask from <code>requirements.txt</code> and starts <code>app.py</code>.</p></li>
-<li><strong>Push</strong><small>Artifact Registry</small><p>I pushed the image to <code>us-central1-docker.pkg.dev/llm-iac-project/llm-repo/llm-service</code>.</p></li>
-<li><strong>Deploy</strong><small>Terraform and Cloud Run</small><p>I deployed <code>llm-service</code> in <code>us-central1</code>. Terraform directs 100% of traffic to the latest revision and returns the service URL as <code>cloud_run_url</code>.</p></li>
-<li><strong>Environment and scaling</strong><small>Terraform</small><p>I configured <code>project_id</code>, <code>region</code> and <code>image_url</code> as Terraform inputs. The configuration sets no container environment variables or explicit scaling limits. [To add if used outside Terraform: environment variable names and scaling settings.]</p></li>
-<li><strong>Test</strong><small>Flask</small><p>I can check the service by opening the service URL. In the repository version, I can select Run health check to request <code>/health</code> and measure the round trip.</p></li>
-<li><strong>Track costs</strong><small>Billing Overview</small><p>I tracked spending in Billing Overview with budget alerts enabled.</p></li></ol></section>
-<section><h2>Costs</h2><table><thead><tr><th>Item</th><th>Spend</th></tr></thead><tbody><tr><td>Total spend, July 1–24, 2025</td><td>$70.78</td></tr><tr><td>[To add: cost driver]</td><td>[To add: amount per driver]</td></tr></tbody></table></section>
-<section><h2>What I learned</h2><ul><li>I learned how much deployment depends on identities and permissions.</li><li>I learned to use Terraform outputs to make deployments repeatable.</li><li>I learned to set up monitoring and billing from the start.</li></ul></section>
-<section><h2>Tools</h2><div><span class="chip">Python</span><span class="chip">Flask</span><span class="chip">Docker</span><span class="chip">Docker Desktop</span><span class="chip">Terraform</span><span class="chip">Google Cloud</span><span class="chip">Cloud Build</span><span class="chip">Artifact Registry</span><span class="chip">Cloud Run</span><span class="chip">GCP IAM</span><span class="chip">Cloud Monitoring</span><span class="chip">Cloud Logging</span><span class="chip">Billing Overview</span><span class="chip">FinOps Hub</span><span class="chip">AWS</span><p>I studied AWS separately during the coursework.</p></div></section>
+<svg viewBox="-178 -120 478 397" aria-hidden="true" focusable="false"><path class="t s" d="M8.7 -25.0L294.4 140.0L112.6 245.0L-173.2 80.0Z"/><path class="l s" d="M-173.2 80.0L112.6 245.0L112.6 271.0L-173.2 106.0Z"/><path class="r s" d="M294.4 140.0L112.6 245.0L112.6 271.0L294.4 166.0Z"/><path class="t d" d="M10.4 -28.0L261.5 117.0L110.8 204.0L-140.3 59.0Z"/><path class="l d" d="M-140.3 59.0L110.8 204.0L110.8 226.0L-140.3 81.0Z"/><path class="r d" d="M261.5 117.0L110.8 204.0L110.8 226.0L261.5 139.0Z"/><path class="led" d="M-119.5 82.0L-79.7 105.0"/><path class="led" d="M-65.8 113.0L-52.0 121.0"/><path class="t c" d="M6.9 -114.0L218.2 8.0L116.0 67.0L-95.3 -55.0Z"/><path class="l c" d="M-95.3 -55.0L116.0 67.0L116.0 179.0L-95.3 57.0Z"/><path class="r c" d="M218.2 8.0L116.0 67.0L116.0 179.0L218.2 120.0Z"/><path class="k" d="M-82.1 48.9L-82.1 -31.7"/><path class="k" d="M-68.8 56.6L-68.8 -24.1"/><path class="k" d="M-55.6 64.2L-55.6 -16.4"/><path class="k" d="M-42.4 71.8L-42.4 -8.8"/><path class="k" d="M-29.2 79.4L-29.2 -1.2"/><path class="k" d="M-16.0 87.1L-16.0 6.4"/><path class="k" d="M-2.8 94.7L-2.8 14.1"/><path class="k" d="M10.4 102.3L10.4 21.7"/><path class="k" d="M23.6 109.9L23.6 29.3"/><path class="k" d="M36.8 117.6L36.8 36.9"/><path class="k" d="M50.0 125.2L50.0 44.6"/><path class="k" d="M63.2 132.8L63.2 52.2"/><path class="k" d="M76.4 140.4L76.4 59.8"/><path class="k" d="M89.6 148.1L89.6 67.4"/><path class="k" d="M102.8 155.7L102.8 75.1"/><path class="k" d="M167.1 149.5L167.1 37.5"/><path class="k" d="M181.4 107.6L181.4 62.8"/><path class="k" d="M152.8 124.2L152.8 79.4"/><g transform="matrix(.866 .5 0 1 -65.8 8.0)"><rect class="plate" x="0" y="0" width="176" height="42"/><text x="88" y="30">llm-service</text></g></svg>
+</header>
+
+<main>
+<section id="what">
+<h2>What it is</h2>
+<div class="text">
+<p>This is a small web app I put in a Docker container and deployed to Google Cloud Run. It was the LLM demo for my cloud computing class. The app itself is a few files of Flask, and the code in the repo does not call a language model.</p>
+<p>The main part of the project is the deployment. It covers infrastructure as code, containers, IAM, monitoring and cost control.</p>
+</div>
+</section>
+
+<section id="pipeline">
+<h2>The pipeline</h2>
+<p>Select a step to see what it did in this project.</p>
+<div class="steps">
+<a href="#step-terraform"><svg viewBox="-104 -62 208 188" aria-hidden="true" focusable="false"><path class="t s" d="M0.0 0.0L95.3 55.0L0.0 110.0L-95.3 55.0Z"/><path class="l s" d="M-95.3 55.0L0.0 110.0L0.0 122.0L-95.3 67.0Z"/><path class="r s" d="M95.3 55.0L0.0 110.0L0.0 122.0L95.3 67.0Z"/><path class="plan" d="M-8.7 23.0L55.4 60.0L8.7 87.0L-55.4 50.0Z"/><path class="dash" d="M-8.7 23.0L-8.7 -19.0"/><path class="dash" d="M55.4 60.0L55.4 18.0"/><path class="dash" d="M8.7 87.0L8.7 45.0"/><path class="dash" d="M-55.4 50.0L-55.4 8.0"/><path class="dash" d="M-8.7 -19.0L55.4 18.0L8.7 45.0L-55.4 8.0Z"/></svg><span>Terraform</span></a>
+<a href="#step-build"><svg viewBox="-104 -62 208 188" aria-hidden="true" focusable="false"><path class="t s" d="M0.0 0.0L95.3 55.0L0.0 110.0L-95.3 55.0Z"/><path class="l s" d="M-95.3 55.0L0.0 110.0L0.0 122.0L-95.3 67.0Z"/><path class="r s" d="M95.3 55.0L0.0 110.0L0.0 122.0L95.3 67.0Z"/><path class="t c" d="M-10.4 11.0L57.2 50.0L10.4 77.0L-57.2 38.0Z"/><path class="l c" d="M-57.2 38.0L10.4 77.0L10.4 88.0L-57.2 49.0Z"/><path class="r c" d="M57.2 50.0L10.4 77.0L10.4 88.0L57.2 61.0Z"/><path class="t c" d="M-10.4 -6.0L57.2 33.0L10.4 60.0L-57.2 21.0Z"/><path class="l c" d="M-57.2 21.0L10.4 60.0L10.4 71.0L-57.2 32.0Z"/><path class="r c" d="M57.2 33.0L10.4 60.0L10.4 71.0L57.2 44.0Z"/><path class="t c" d="M-10.4 -23.0L57.2 16.0L10.4 43.0L-57.2 4.0Z"/><path class="l c" d="M-57.2 4.0L10.4 43.0L10.4 54.0L-57.2 15.0Z"/><path class="r c" d="M57.2 16.0L10.4 43.0L10.4 54.0L57.2 27.0Z"/></svg><span>Cloud Build</span></a>
+<a href="#step-registry"><svg viewBox="-104 -62 208 188" aria-hidden="true" focusable="false"><path class="t s" d="M0.0 0.0L95.3 55.0L0.0 110.0L-95.3 55.0Z"/><path class="l s" d="M-95.3 55.0L0.0 110.0L0.0 122.0L-95.3 67.0Z"/><path class="r s" d="M95.3 55.0L0.0 110.0L0.0 122.0L95.3 67.0Z"/><path class="t c" d="M0.0 -10.0L52.0 20.0L31.2 32.0L-20.8 2.0Z"/><path class="l c" d="M-20.8 2.0L31.2 32.0L31.2 54.0L-20.8 24.0Z"/><path class="r c" d="M52.0 20.0L31.2 32.0L31.2 54.0L52.0 42.0Z"/><path class="k" d="M-10.4 26.9L-10.4 11.1"/><path class="k" d="M0.0 32.9L0.0 17.1"/><path class="k" d="M10.4 38.9L10.4 23.1"/><path class="k" d="M20.8 44.9L20.8 29.1"/><path class="k" d="M41.6 48.0L41.6 26.0"/><path class="k" d="M44.5 39.7L44.5 30.9"/><path class="k" d="M38.7 43.1L38.7 34.3"/><path class="t c" d="M0.0 -33.0L52.0 -3.0L31.2 9.0L-20.8 -21.0Z"/><path class="l c" d="M-20.8 -21.0L31.2 9.0L31.2 31.0L-20.8 1.0Z"/><path class="r c" d="M52.0 -3.0L31.2 9.0L31.2 31.0L52.0 19.0Z"/><path class="k" d="M-10.4 3.9L-10.4 -11.9"/><path class="k" d="M0.0 9.9L0.0 -5.9"/><path class="k" d="M10.4 15.9L10.4 0.1"/><path class="k" d="M20.8 21.9L20.8 6.1"/><path class="k" d="M41.6 25.0L41.6 3.0"/><path class="k" d="M44.5 16.7L44.5 7.9"/><path class="k" d="M38.7 20.1L38.7 11.3"/><path class="t c" d="M-27.7 6.0L24.2 36.0L3.5 48.0L-48.5 18.0Z"/><path class="l c" d="M-48.5 18.0L3.5 48.0L3.5 70.0L-48.5 40.0Z"/><path class="r c" d="M24.2 36.0L3.5 48.0L3.5 70.0L24.2 58.0Z"/><path class="k" d="M-38.1 42.9L-38.1 27.1"/><path class="k" d="M-27.7 48.9L-27.7 33.1"/><path class="k" d="M-17.3 54.9L-17.3 39.1"/><path class="k" d="M-6.9 60.9L-6.9 45.1"/><path class="k" d="M13.9 64.0L13.9 42.0"/><path class="k" d="M16.8 55.7L16.8 46.9"/><path class="k" d="M10.9 59.1L10.9 50.3"/><path class="t c" d="M-27.7 -17.0L24.2 13.0L3.5 25.0L-48.5 -5.0Z"/><path class="l c" d="M-48.5 -5.0L3.5 25.0L3.5 47.0L-48.5 17.0Z"/><path class="r c" d="M24.2 13.0L3.5 25.0L3.5 47.0L24.2 35.0Z"/><path class="k" d="M-38.1 19.9L-38.1 4.1"/><path class="k" d="M-27.7 25.9L-27.7 10.1"/><path class="k" d="M-17.3 31.9L-17.3 16.1"/><path class="k" d="M-6.9 37.9L-6.9 22.1"/><path class="k" d="M13.9 41.0L13.9 19.0"/><path class="k" d="M16.8 32.7L16.8 23.9"/><path class="k" d="M10.9 36.1L10.9 27.3"/><path class="t c" d="M-55.4 22.0L-3.5 52.0L-24.2 64.0L-76.2 34.0Z"/><path class="l c" d="M-76.2 34.0L-24.2 64.0L-24.2 86.0L-76.2 56.0Z"/><path class="r c" d="M-3.5 52.0L-24.2 64.0L-24.2 86.0L-3.5 74.0Z"/><path class="k" d="M-65.8 58.9L-65.8 43.1"/><path class="k" d="M-55.4 64.9L-55.4 49.1"/><path class="k" d="M-45.0 70.9L-45.0 55.1"/><path class="k" d="M-34.6 76.9L-34.6 61.1"/><path class="k" d="M-13.9 80.0L-13.9 58.0"/><path class="k" d="M-10.9 71.7L-10.9 62.9"/><path class="k" d="M-16.8 75.1L-16.8 66.3"/></svg><span>Artifact Registry</span></a>
+<a href="#step-run"><svg viewBox="-104 -62 208 188" aria-hidden="true" focusable="false"><path class="t s" d="M0.0 0.0L95.3 55.0L0.0 110.0L-95.3 55.0Z"/><path class="l s" d="M-95.3 55.0L0.0 110.0L0.0 122.0L-95.3 67.0Z"/><path class="r s" d="M95.3 55.0L0.0 110.0L0.0 122.0L95.3 67.0Z"/><path class="t d" d="M-5.2 -1.0L72.7 44.0L5.2 83.0L-72.7 38.0Z"/><path class="l d" d="M-72.7 38.0L5.2 83.0L5.2 97.0L-72.7 52.0Z"/><path class="r d" d="M72.7 44.0L5.2 83.0L5.2 97.0L72.7 58.0Z"/><path class="led" d="M-62.4 51.0L-46.8 60.0"/><path class="led" d="M-39.8 64.0L-34.6 67.0"/><path class="t c" d="M-7.8 -27.5L52.8 7.5L9.5 32.5L-51.1 -2.5Z"/><path class="l c" d="M-51.1 -2.5L9.5 32.5L9.5 70.5L-51.1 35.5Z"/><path class="r c" d="M52.8 7.5L9.5 32.5L9.5 70.5L52.8 45.5Z"/><path class="k" d="M-42.4 35.2L-42.4 7.8"/><path class="k" d="M-33.8 40.2L-33.8 12.8"/><path class="k" d="M-25.1 45.2L-25.1 17.8"/><path class="k" d="M-16.5 50.2L-16.5 22.8"/><path class="k" d="M-7.8 55.2L-7.8 27.8"/><path class="k" d="M0.9 60.2L0.9 32.8"/><path class="k" d="M31.2 58.0L31.2 20.0"/><path class="k" d="M37.2 43.1L37.2 27.9"/><path class="k" d="M25.1 50.1L25.1 34.9"/></svg><span>Cloud Run</span></a>
+<a href="#step-user"><svg viewBox="-104 -62 208 188" aria-hidden="true" focusable="false"><path class="t s" d="M0.0 0.0L95.3 55.0L0.0 110.0L-95.3 55.0Z"/><path class="l s" d="M-95.3 55.0L0.0 110.0L0.0 122.0L-95.3 67.0Z"/><path class="r s" d="M95.3 55.0L0.0 110.0L0.0 122.0L95.3 67.0Z"/><path class="t c" d="M5.2 18.0L58.9 49.0L3.5 81.0L-50.2 50.0Z"/><path class="l c" d="M-50.2 50.0L3.5 81.0L3.5 86.0L-50.2 55.0Z"/><path class="r c" d="M58.9 49.0L3.5 81.0L3.5 86.0L58.9 54.0Z"/><path class="c r" d="M5.2 18.0L-50.2 50.0L-50.2 2.0L5.2 -30.0Z"/><path class="d r" d="M0.9 15.5L-45.9 42.5L-45.9 4.5L0.9 -22.5Z"/><path class="led" d="M-38.1 12.0L-10.4 -4.0"/><path class="led" d="M-38.1 22.0L-22.5 13.0"/><path class="k" d="M12.1 32.0L-26.0 54.0"/><path class="k" d="M20.8 37.0L-17.3 59.0"/><path class="k" d="M29.4 42.0L-8.7 64.0"/></svg><span>User</span></a>
+</div>
+<div class="panels">
+<article id="step-terraform">
+<div><h3>Terraform describes the service</h3>
+<p>The Terraform files define one resource, the Cloud Run service. The project ID, region and image address are inputs. The region defaults to us-central1.</p>
+<p>The image address is an input, so the image has to be built and stored before Cloud Run can start it.</p></div>
+<figure><figcaption>terraform/main.tf</figcaption><pre tabindex="0"><code>resource "google_cloud_run_service" "default" {
+  name     = "llm-service"
+  location = var.region
+
+  template {
+    spec {
+      containers {
+        image = var.image_url
+      }
+    }
+  }
+  ...
+}</code></pre></figure>
+</article>
+<article id="step-build">
+<div><h3>Cloud Build builds the container</h3>
+<p>Cloud Build made the Docker image from the Dockerfile in app/. The Dockerfile starts from a small Python 3.9 image, installs Flask, copies the app in and runs app.py.</p>
+<p>The build step is not part of the Terraform files.</p></div>
+<figure><figcaption>app/Dockerfile</figcaption><pre tabindex="0"><code>FROM python:3.9-slim
+
+WORKDIR /app
+
+COPY requirements.txt requirements.txt
+RUN pip install -r requirements.txt
+
+COPY . .
+
+CMD ["python", "app.py"]</code></pre></figure>
+</article>
+<article id="step-registry">
+<div><h3>Artifact Registry stores the image</h3>
+<p>The finished image was pushed to a repository named llm-repo in us-central1. Cloud Run pulls the image from there.</p>
+<p>The registry is not defined in the Terraform files. Terraform only receives the image address.</p></div>
+<figure><figcaption>Image address, from docs/deployment-steps.md</figcaption><pre class="wrap" tabindex="0"><code>us-central1-docker.pkg.dev/<wbr>llm-iac-project/<wbr>llm-repo/<wbr>llm-service</code></pre></figure>
+</article>
+<article id="step-run">
+<div><h3>Cloud Run serves the app</h3>
+<p>Cloud Run runs the image as a service named llm-service in us-central1. All traffic goes to the latest revision.</p>
+<p>The Terraform sets no environment variables and no scaling limits.</p></div>
+<figure><figcaption>terraform/main.tf</figcaption><pre tabindex="0"><code>traffic {
+  percent         = 100
+  latest_revision = true
+}</code></pre></figure>
+</article>
+<article id="step-user">
+<div><h3>The user opens the URL</h3>
+<p>The user opens the service URL in a browser and Cloud Run returns the page. Terraform gives that URL as an output.</p>
+<p>Public access was turned on for the demo. That setting is not in the Terraform files.</p></div>
+<figure><figcaption>terraform/outputs.tf</figcaption><pre tabindex="0"><code>output "cloud_run_url" {
+  value = google_cloud_run_service.default.status[0].url
+}</code></pre></figure>
+</article>
+</div>
+</section>
+
+<section id="terraform">
+<h2>Terraform and IAM</h2>
+<div class="pair">
+<div>
+<h3>What the Terraform files hold</h3>
+<dl>
+<dt>main.tf</dt><dd>The Google provider and the Cloud Run service.</dd>
+<dt>variables.tf</dt><dd>Three inputs: project_id, region and image_url.</dd>
+<dt>outputs.tf</dt><dd>One output: cloud_run_url.</dd>
+</dl>
+<p>IAM, Cloud Build, Artifact Registry and monitoring were part of the project, but they are not defined in these files.</p>
+</div>
+<div>
+<h3>Service accounts</h3>
+<p>The project used service accounts for Cloud Build and Compute. They were limited to the permissions the deployment needed. The repo does not record the exact role names, so I do not list them here.</p>
+<h3>No secrets in the code</h3>
+<p>The Terraform files contain no passwords, keys or tokens. The project ID and image address are passed in as variables.</p>
+</div>
+</div>
+</section>
+
+<section id="cost">
+<h2>Monitoring and cost</h2>
+<div class="pair">
+<div>
+<p class="figure">$70.78</p>
+<p>Total spend for July 1–24, 2025, tracked in the billing overview. The repo does not break it down by service.</p>
+</div>
+<dl>
+<dt>Dashboards</dt><dd>Cloud Monitoring dashboards for the deployment.</dd>
+<dt>Logs</dt><dd>Cloud Logging.</dd>
+<dt>CPU alert</dt><dd>An alert policy on CPU use.</dd>
+<dt>Budget alerts</dt><dd>Alerts on spending, set up in billing.</dd>
+</dl>
+</div>
+</section>
+
+<section id="lessons">
+<h2>Lessons learned</h2>
+<ul>
+<li><h3>Identity and permissions were most of the work.</h3><p>The app is small. Most of a cloud deployment is deciding which account can do what.</p></li>
+<li><h3>Terraform outputs make a deployment repeatable.</h3><p>The service settings are in code, and the URL comes back as an output after each deployment.</p></li>
+<li><h3>Monitoring and billing belong at the start.</h3><p>They should be set up first, not added at the end.</p></li>
+</ul>
+</section>
+
+<section id="plans">
+<h2>Future improvements</h2>
+<div class="text">
+<p>These are plans. None of them is built.</p>
+<dl>
+<dt>Secret Manager</dt><dd>Store API keys there if the app needs them.</dd>
+<dt>VPC connector</dt><dd>Let Cloud Run reach private resources.</dd>
+<dt>CI/CD</dt><dd>Build and deploy from commits instead of by hand.</dd>
+</dl>
+</div>
+</section>
+
+<section id="demo">
+<h2>Live demo</h2>
+<div class="text">
+<p>The service still runs the July 2025 version of the app. It shows one line of text: “LLM Flask App is Running!” The dashboard and health check in the repo were added later and are not deployed. Last checked December 22, 2026.</p>
+<p><a class="button" href="https://llm-service-658946204211.us-central1.run.app">Open the live demo</a></p>
+</div>
+</section>
 </main>
-<footer>Ibrahim Alborno <span>[Back to portfolio — URL needed]</span><a href="https://github.com/ibrahimalborno/llm-cloud-deployment">GitHub repository ↗</a></footer>
-</body></html>
+
+<footer><span>Ibrahim Alborno</span><a href="https://github.com/ibrahimalborno/llm-cloud-deployment">GitHub repository</a><a href="#top">Back to top</a></footer>
+</body>
+</html>
