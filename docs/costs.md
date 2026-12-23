@@ -1,10 +1,9 @@
 # Costs
 
-I tracked spending in Billing Overview with budget alerts enabled.
+I tracked spending in Billing Overview. No budget alerts are set now. Whether any were set during the class is not recorded.
 
 | Item | Spend |
 | --- | --- |
-| Total spend, July 1–24, 2025 | $70.78 |
-| [To add: cost driver] | [To add: amount per driver] |
+| Total for the billing account, July 1–24, 2025 | $70.78 |
 
-I have a total for the billing period. The repository does not break it down by service.
+This total covers the whole billing account, not only this project. The repository does not break it down by service.

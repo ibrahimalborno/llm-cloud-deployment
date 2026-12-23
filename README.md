@@ -1,12 +1,12 @@
 # LLM Cloud Deployment with Terraform
 
-I packaged a Flask app with Docker and deployed it to Google Cloud Run with Terraform.
+I packaged a Flask app with Docker and deployed it to Google Cloud Run. The service is defined in Terraform. The version that is live now was deployed with the `gcloud` command.
 
 I’m Ibrahim Alborno. I completed this cloud computing coursework at the University of Missouri–Kansas City in July 2025.
 
 ## What I did
 
-I set up IAM access, pushed the image to Artifact Registry and deployed the service in us-central1. I also worked on monitoring, alerts and cost review. I added a service dashboard and a Flask health check to the repository. The app contains no model inference code.
+I set up IAM access, stored the image in Artifact Registry and deployed the service in us-central1. I also worked on monitoring, alerts and cost review. I added a service dashboard and a Flask health check to the repository. The app contains no model inference code.
 
 [Visit the live app](https://llm-service-658946204211.us-central1.run.app)
 
@@ -19,7 +19,7 @@ I set up IAM access, pushed the image to Artifact Registry and deployed the serv
 
 ## Access and monitoring
 
-I scoped permissions for the Cloud Build and Compute service accounts and enabled public access for the demo. I used Cloud Monitoring dashboards, Cloud Logging and a CPU alert policy. The Terraform files here cover the service configuration. They omit IAM, build and monitoring resources.
+I used service accounts for Cloud Build and Compute and enabled public access for the demo. Both accounts have broad roles, including Cloud Run Admin and Storage Admin, so this is not least privilege. I used Cloud Monitoring dashboards, Cloud Logging and a CPU alert policy. The CPU alert watches virtual machines, not this app, and it notifies no one. No budget alerts are set now. The Terraform files here cover the service configuration. They omit IAM, build and monitoring resources.
 
 ## Tools
 
