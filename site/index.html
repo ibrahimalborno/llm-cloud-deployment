@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LLM Cloud Deployment with Terraform</title>
-<meta name="description" content="Completed coursework project. Deployed to Google Cloud Run with Terraform.">
+<meta name="description" content="Completed coursework project. A small app on Google Cloud Run, with the service defined in Terraform.">
 <link rel="stylesheet" href="styles.css">
 <script defer src="script.js"></script>
 </head>
@@ -24,7 +24,7 @@
 <div>
 <p>Ibrahim Alborno</p>
 <h1>LLM Cloud Deployment with Terraform</h1>
-<p class="status">Completed coursework project. Deployed to Google Cloud Run with Terraform.</p>
+<p class="status">Completed coursework project. A small app on Google Cloud Run, with the service defined in Terraform.</p>
 <p class="links"><a class="button" href="https://llm-service-658946204211.us-central1.run.app">Open the live demo</a>
 <a href="https://github.com/ibrahimalborno/llm-cloud-deployment">GitHub repository</a></p>
 </div>
@@ -42,7 +42,7 @@
 
 <section id="pipeline">
 <h2>The pipeline</h2>
-<p>Select a step to see what it did in this project.</p>
+<p>This is the flow I planned. Not every step went that way. Select a step to see what happened.</p>
 <div class="steps">
 <a href="#step-terraform"><svg viewBox="-104 -62 208 188" aria-hidden="true" focusable="false"><path class="t s" d="M0.0 0.0L95.3 55.0L0.0 110.0L-95.3 55.0Z"/><path class="l s" d="M-95.3 55.0L0.0 110.0L0.0 122.0L-95.3 67.0Z"/><path class="r s" d="M95.3 55.0L0.0 110.0L0.0 122.0L95.3 67.0Z"/><path class="plan" d="M-8.7 23.0L55.4 60.0L8.7 87.0L-55.4 50.0Z"/><path class="dash" d="M-8.7 23.0L-8.7 -19.0"/><path class="dash" d="M55.4 60.0L55.4 18.0"/><path class="dash" d="M8.7 87.0L8.7 45.0"/><path class="dash" d="M-55.4 50.0L-55.4 8.0"/><path class="dash" d="M-8.7 -19.0L55.4 18.0L8.7 45.0L-55.4 8.0Z"/></svg><span>Terraform</span></a>
 <a href="#step-build"><svg viewBox="-104 -62 208 188" aria-hidden="true" focusable="false"><path class="t s" d="M0.0 0.0L95.3 55.0L0.0 110.0L-95.3 55.0Z"/><path class="l s" d="M-95.3 55.0L0.0 110.0L0.0 122.0L-95.3 67.0Z"/><path class="r s" d="M95.3 55.0L0.0 110.0L0.0 122.0L95.3 67.0Z"/><path class="t c" d="M-10.4 11.0L57.2 50.0L10.4 77.0L-57.2 38.0Z"/><path class="l c" d="M-57.2 38.0L10.4 77.0L10.4 88.0L-57.2 49.0Z"/><path class="r c" d="M57.2 50.0L10.4 77.0L10.4 88.0L57.2 61.0Z"/><path class="t c" d="M-10.4 -6.0L57.2 33.0L10.4 60.0L-57.2 21.0Z"/><path class="l c" d="M-57.2 21.0L10.4 60.0L10.4 71.0L-57.2 32.0Z"/><path class="r c" d="M57.2 33.0L10.4 60.0L10.4 71.0L57.2 44.0Z"/><path class="t c" d="M-10.4 -23.0L57.2 16.0L10.4 43.0L-57.2 4.0Z"/><path class="l c" d="M-57.2 4.0L10.4 43.0L10.4 54.0L-57.2 15.0Z"/><path class="r c" d="M57.2 16.0L10.4 43.0L10.4 54.0L57.2 27.0Z"/></svg><span>Cloud Build</span></a>
@@ -54,7 +54,7 @@
 <article id="step-terraform">
 <div><h3>Terraform describes the service</h3>
 <p>The Terraform files define one resource, the Cloud Run service. The project ID, region and image address are inputs. The region defaults to us-central1.</p>
-<p>The image address is an input, so the image has to be built and stored before Cloud Run can start it.</p></div>
+<p>The version that is live now was deployed with the gcloud command, not with these files.</p></div>
 <figure><figcaption>terraform/main.tf</figcaption><pre tabindex="0"><code>resource "google_cloud_run_service" "default" {
   name     = "llm-service"
   location = var.region
@@ -70,9 +70,9 @@
 }</code></pre></figure>
 </article>
 <article id="step-build">
-<div><h3>Cloud Build builds the container</h3>
-<p>Cloud Build made the Docker image from the Dockerfile in app/. The Dockerfile starts from a small Python 3.9 image, installs Flask, copies the app in and runs app.py.</p>
-<p>The build step is not part of the Terraform files.</p></div>
+<div><h3>Cloud Build did not finish a build</h3>
+<p>Cloud Build was meant to make the Docker image from the Dockerfile in app/. It shows 14 runs. 13 failed and one was cancelled. At least one failed because it was not allowed to save its image.</p>
+<p>The live image did not come from any of those runs. How it was made is not recorded.</p></div>
 <figure><figcaption>app/Dockerfile</figcaption><pre tabindex="0"><code>FROM python:3.9-slim
 
 WORKDIR /app
@@ -86,14 +86,14 @@ CMD ["python", "app.py"]</code></pre></figure>
 </article>
 <article id="step-registry">
 <div><h3>Artifact Registry stores the image</h3>
-<p>The finished image was pushed to a repository named llm-repo in us-central1. Cloud Run pulls the image from there.</p>
-<p>The registry is not defined in the Terraform files. Terraform only receives the image address.</p></div>
-<figure><figcaption>Image address, from docs/deployment-steps.md</figcaption><pre class="wrap" tabindex="0"><code>us-central1-docker.pkg.dev/<wbr>llm-iac-project/<wbr>llm-repo/<wbr>llm-service</code></pre></figure>
+<p>The image is stored in a repository named llm-repo in us-central1. Cloud Run pulls it from there.</p>
+<p>The registry is not defined in the Terraform files. They only take the image address as an input.</p></div>
+<figure><figcaption>terraform/variables.tf</figcaption><pre tabindex="0"><code>variable "image_url" {}</code></pre></figure>
 </article>
 <article id="step-run">
 <div><h3>Cloud Run serves the app</h3>
-<p>Cloud Run runs the image as a service named llm-service in us-central1. All traffic goes to the latest revision.</p>
-<p>The Terraform sets no environment variables and no scaling limits.</p></div>
+<p>Cloud Run runs the image as a service named llm-service in us-central1.</p>
+<p>The Terraform sends all traffic to the latest revision. It sets no environment variables and no scaling limits.</p></div>
 <figure><figcaption>terraform/main.tf</figcaption><pre tabindex="0"><code>traffic {
   percent         = 100
   latest_revision = true
@@ -101,7 +101,7 @@ CMD ["python", "app.py"]</code></pre></figure>
 </article>
 <article id="step-user">
 <div><h3>The user opens the URL</h3>
-<p>The user opens the service URL in a browser and Cloud Run returns the page. Terraform gives that URL as an output.</p>
+<p>The user opens the service URL in a browser and Cloud Run returns the page. The Terraform files define that URL as an output.</p>
 <p>Public access was turned on for the demo. That setting is not in the Terraform files.</p></div>
 <figure><figcaption>terraform/outputs.tf</figcaption><pre tabindex="0"><code>output "cloud_run_url" {
   value = google_cloud_run_service.default.status[0].url
@@ -124,7 +124,7 @@ CMD ["python", "app.py"]</code></pre></figure>
 </div>
 <div>
 <h3>Service accounts</h3>
-<p>The project used service accounts for Cloud Build and Compute. They were limited to the permissions the deployment needed. The repo does not record the exact role names, so I do not list them here.</p>
+<p>The project used service accounts for Cloud Build and Compute. Both have broad roles, including Cloud Run Admin and Storage Admin. This is not least privilege.</p>
 <h3>No secrets in the code</h3>
 <p>The Terraform files contain no passwords, keys or tokens. The project ID and image address are passed in as variables.</p>
 </div>
@@ -136,13 +136,13 @@ CMD ["python", "app.py"]</code></pre></figure>
 <div class="pair">
 <div>
 <p class="figure">$70.78</p>
-<p>Total spend for July 1–24, 2025, tracked in the billing overview. The repo does not break it down by service.</p>
+<p>Total in the billing overview for July 1–24, 2025. It covers the whole billing account, not only this project.</p>
 </div>
 <dl>
-<dt>Dashboards</dt><dd>Cloud Monitoring dashboards for the deployment.</dd>
+<dt>Dashboards</dt><dd>Three custom dashboards in Cloud Monitoring.</dd>
 <dt>Logs</dt><dd>Cloud Logging.</dd>
-<dt>CPU alert</dt><dd>An alert policy on CPU use.</dd>
-<dt>Budget alerts</dt><dd>Alerts on spending, set up in billing.</dd>
+<dt>CPU alert</dt><dd>An alert policy on CPU use. It watches virtual machines, not this app, and it notifies no one.</dd>
+<dt>Budget alerts</dt><dd>None are set now. Whether any were set during the class is not recorded.</dd>
 </dl>
 </div>
 </section>
@@ -150,8 +150,8 @@ CMD ["python", "app.py"]</code></pre></figure>
 <section id="lessons">
 <h2>Lessons learned</h2>
 <ul>
-<li><h3>Identity and permissions were most of the work.</h3><p>The app is small. Most of a cloud deployment is deciding which account can do what.</p></li>
-<li><h3>Terraform outputs make a deployment repeatable.</h3><p>The service settings are in code, and the URL comes back as an output after each deployment.</p></li>
+<li><h3>Identity and permissions were most of the work.</h3><p>The app is small. Most of a cloud deployment is deciding which account can do what. At least one build failed because of a missing permission.</p></li>
+<li><h3>Terraform outputs make a deployment repeatable.</h3><p>The service settings are in code, and an output can return the URL after each deployment.</p></li>
 <li><h3>Monitoring and billing belong at the start.</h3><p>They should be set up first, not added at the end.</p></li>
 </ul>
 </section>
